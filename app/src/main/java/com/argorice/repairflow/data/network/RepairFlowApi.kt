@@ -98,8 +98,12 @@ interface RepairFlowApi {
     @DELETE("api/orders/{id}/items/{itemId}")
     suspend fun deleteItem(@Path("id") id: String, @Path("itemId") itemId: String): Response<Unit>
 
+    // expectedTotal is the total the customer saw; the server answers 409 if the estimate has changed since.
     @POST("api/orders/{id}/estimate/approve")
-    suspend fun approveEstimate(@Path("id") id: String): OrderDetails
+    suspend fun approveEstimate(
+        @Path("id") id: String,
+        @Query("expectedTotal") expectedTotal: String? = null,
+    ): OrderDetails
 
     @POST("api/orders/{id}/estimate/reject")
     suspend fun rejectEstimate(@Path("id") id: String, @Body body: RejectEstimateRequest): OrderDetails

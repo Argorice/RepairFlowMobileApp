@@ -33,6 +33,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.math.BigDecimal
 
 enum class DetailsTab { Overview, Estimate, Messages, Files, History }
 
@@ -154,13 +155,23 @@ class OrderDetailsViewModel(
     }
 
     fun approve(onDone: () -> Unit = {}) = action(onDone) {
-        when (val r = apiCall { api.approveEstimate(orderId) }) {
+        // Plain notation: Double.toString() would turn a large total into "1.25E7".
+        val seenTotal = _state.value.order?.estimateTotal?.let { BigDecimal.valueOf(it).toPlainString() }
+
+        when (val r = apiCall { api.approveEstimate(orderId, seenTotal) }) {
             is Outcome.Ok -> {
                 afterOrderChange(r.value)
                 app.messenger.success(UiText.Res(R.string.details_approved))
                 true
             }
-            is Outcome.Err -> fail(r.error)
+            is Outcome.Err -> {
+                // 409: the estimate was revised while the screen was open. Show the current one.
+                if (r.code == 409) {
+                    refreshOrder()
+                    refreshEstimate()
+                }
+                fail(r.error)
+            }
         }
     }
 
