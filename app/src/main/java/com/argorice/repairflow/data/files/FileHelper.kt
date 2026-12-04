@@ -22,6 +22,7 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
+import java.io.InputStream
 import kotlin.math.max
 
 data class PickedFile(val uri: Uri, val name: String, val mime: String, val size: Long) {
@@ -60,10 +61,16 @@ class FileHelper(private val context: Context, private val client: ApiClient) {
     /**
      * Builds the multipart body. The server takes JPG, PNG, WebP, HEIC and PDF up to 10 MB;
      * anything else that is an image, or an image that is too big, is re-encoded as JPEG.
+     *
+     * Non-images are never pulled into memory beyond the limit: the size from the picker is
+     * checked first, and the read itself stops one byte past 10 MB in case the size was unknown.
      */
     suspend fun toPart(file: PickedFile): MultipartBody.Part = withContext(Dispatchers.IO) {
-        val bytes = context.contentResolver.openInputStream(file.uri)?.use { it.readBytes() }
-            ?: throw IOException("Can't read ${file.name}")
+        if (!file.isImage && file.size > MAX_BYTES) throw FileTooLargeException(file.name)
+
+        val bytes = context.contentResolver.openInputStream(file.uri)?.use { input ->
+            if (file.isImage) input.readBytes() else input.readAtMost(MAX_BYTES + 1)
+        } ?: throw IOException("Can't read ${file.name}")
 
         val needsJpeg = file.isImage && (file.mime !in UPLOADABLE || bytes.size > MAX_BYTES)
         val data = if (needsJpeg) toJpeg(bytes) else bytes
@@ -81,7 +88,10 @@ class FileHelper(private val context: Context, private val client: ApiClient) {
         val safeName = attachment.fileName.replace(Regex("[^A-Za-z0-9._-]"), "_")
         val target = File(dir, "${attachment.id.take(8)}-$safeName")
 
-        if (!target.exists() || target.length() == 0L) {
+        // Only a finished download ever gets the real name: a dropped connection leaves a .part
+        // file behind, which the next attempt overwrites instead of opening a truncated document.
+        if (!target.exists()) {
+            val partial = File(dir, target.name + ".part")
             val request = Request.Builder().url(client.baseUrl + attachment.url).build()
             val ok = runCatching {
                 client.http.newCall(request).execute().use { response ->
@@ -89,12 +99,15 @@ class FileHelper(private val context: Context, private val client: ApiClient) {
                     if (!response.isSuccessful || body == null) {
                         false
                     } else {
-                        body.byteStream().use { input -> target.outputStream().use { input.copyTo(it) } }
-                        true
+                        body.byteStream().use { input -> partial.outputStream().use { input.copyTo(it) } }
+                        partial.renameTo(target)
                     }
                 }
             }.getOrDefault(false)
-            if (!ok) return@withContext false
+            if (!ok) {
+                partial.delete()
+                return@withContext false
+            }
         }
 
         val uri = FileProvider.getUriForFile(context, authority, target)
@@ -176,3 +189,15 @@ class FileHelper(private val context: Context, private val client: ApiClient) {
 }
 
 class FileTooLargeException(val fileName: String) : IOException("$fileName is too large")
+
+/** Reads up to [limit] bytes and stops: enough to tell "fits" from "too big" without loading the rest. */
+private fun InputStream.readAtMost(limit: Int): ByteArray {
+    val out = ByteArrayOutputStream()
+    val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+    while (out.size() < limit) {
+        val read = read(buffer, 0, minOf(buffer.size, limit - out.size()))
+        if (read < 0) break
+        out.write(buffer, 0, read)
+    }
+    return out.toByteArray()
+}

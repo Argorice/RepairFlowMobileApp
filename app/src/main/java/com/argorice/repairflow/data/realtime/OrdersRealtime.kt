@@ -198,11 +198,14 @@ class OrdersRealtime(
     private fun JsonObject.field(name: String): JsonElement? =
         this[name] ?: this[name.replaceFirstChar { it.uppercaseChar() }]
 
-    /** Enums arrive as numbers through the hub (no string converter there) — handle both forms. */
+    /**
+     * The hub sends enum names ("InProgress"). Numbers are still accepted as a fallback for an
+     * older server, but names come first: an ordinal breaks as soon as a value is inserted in C#.
+     */
     private fun <E : Enum<E>> enumOf(element: JsonElement?, values: List<E>): E {
         val primitive = element!!.jsonPrimitive
-        primitive.intOrNull?.let { return values[it] }
-        return values.first { it.name.equals(primitive.content, ignoreCase = true) }
+        values.firstOrNull { it.name.equals(primitive.content, ignoreCase = true) }?.let { return it }
+        return values[primitive.intOrNull ?: error("Unknown enum value ${primitive.content}")]
     }
 
     private companion object {
