@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">RepairFlow</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_add">Add</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_back">Back</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="optional">Optional</string>
+    <string name="cd_more">More actions</string>
+    <string name="cd_sort">Sort</string>
+    <string name="cd_clear">Clear</string>
+    <string name="cd_send">Send</string>
+
+    <!-- Boot -->
+    <string name="boot_loading">Loading your workspace…</string>
+    <string name="boot_waking">Waking up the demo server — after a quiet spell this takes up to a minute.</string>
+    <string name="boot_failed_title">Couldn’t reach the server</string>
+
+    <!-- Errors -->
+    <string name="error_network">Can’t reach the server. Check your connection.</string>
+    <string name="error_timeout">The server is taking too long to respond. Try again in a moment.</string>
+    <string name="error_bad_request">The request didn’t pass validation.</string>
+    <string name="error_unauthorized">Please sign in again.</string>
+    <string name="error_forbidden">You don’t have permission to do that.</string>
+    <string name="error_not_found">Not found.</string>
+    <string name="error_conflict">This action isn’t possible right now.</string>
+    <string name="error_too_large">The file is too large.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
+    <string name="session_expired">Your session has expired. Please sign in again.</string>
+
+    <!-- Time and size -->
+    <string name="time_just_now">just now</string>
+    <string name="time_minutes">%1$d min</string>
+    <string name="time_hours">%1$d h</string>
+    <string name="time_days">%1$d d</string>
+    <string name="time_today">Today</string>
+    <string name="time_yesterday">Yesterday</string>
+    <string name="size_bytes">%1$s B</string>
+    <string name="size_kb">%1$s KB</string>
+    <string name="size_mb">%1$s MB</string>
+    <string name="duration_hours">%1$s h</string>
+    <string name="duration_days">%1$s d</string>
+
+    <!-- Statuses -->
+    <string name="status_new">New</string>
+    <string name="status_diagnostics">Diagnostics</string>
+    <string name="status_awaiting">Awaiting approval</string>
+    <string name="status_in_progress">In repair</string>
+    <string name="status_ready">Ready for pickup</string>
+    <string name="status_completed">Handed over</string>
+    <string name="status_cancelled">Cancelled</string>
+    <string name="status_rejected">Declined</string>
+
+    <string name="transition_new">Reopen</string>
+    <string name="transition_diagnostics">Start diagnostics</string>
+    <string name="transition_awaiting">Send estimate</string>
+    <string name="transition_in_progress">Approve estimate</string>
+    <string name="transition_ready">Mark as ready</string>
+    <string name="transition_completed">Hand over</string>
+    <string name="transition_cancelled">Cancel request</string>
+    <string name="transition_rejected">Decline repair</string>
+    <string name="transition_revise">Revise estimate</string>
+
+    <string name="priority_low">Low</string>
+    <string name="priority_normal">Normal</string>
+    <string name="priority_high">Urgent</string>
+
+    <string name="role_client">Customer</string>
+    <string name="role_technician">Technician</string>
+    <string name="role_manager">Manager</string>
+    <string name="role_clients">Customers</string>
+    <string name="role_technicians">Technicians</string>
+    <string name="role_managers">Managers</string>
+
+    <string name="device_laptop">Laptop</string>
+    <string name="device_phone">Phone</string>
+    <string name="device_tablet">Tablet</string>
+    <string name="device_tv">TV</string>
+    <string name="device_monitor">Monitor</string>
+    <string name="device_console">Game console</string>
+    <string name="device_printer">Printer</string>
+    <string name="device_unlisted">Other</string>
+
+    <string name="item_labor">Labour</string>
+    <string name="item_part">Part</string>
+
+    <string name="field_full_name">Full name</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Password</string>
+    <string name="field_password_hint">At least 8 characters</string>
+    <string name="field_phone">Phone</string>
+    <string name="field_role">Role</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_orders">Requests</string>
+    <string name="nav_my_orders">My requests</string>
+    <string name="nav_users">People</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_new_order">New request</string>
+
+    <!-- Login -->
+    <string name="login_headline">A repair shop where nothing gets lost</string>
+    <string name="login_lead">Customers follow their repair live, technicians build estimates, managers see the whole workshop.</string>
+    <string name="login_feature_1">Online estimate approval</string>
+    <string name="login_feature_2">Three roles, three views of the work</string>
+    <string name="login_feature_3">Live updates on every request</string>
+    <string name="login_demo_title">Try the demo</string>
+    <string name="login_demo_subtitle">One tap, no sign-up. Pick a role to explore.</string>
+    <string name="login_demo_client_hint">Own requests and estimate approval</string>
+    <string name="login_demo_technician_hint">Repairs, estimates, conversation</string>
+    <string name="login_demo_manager_hint">Dashboard, assignments, people</string>
+    <string name="login_waking">The demo server is waking up after being idle — the first sign-in can take up to a minute.</string>
+    <string name="login_or_password">or with a password</string>
+    <string name="login_sign_in">Sign in</string>
+    <string name="login_register">Create account</string>
+    <string name="login_register_note">Sign-up creates a customer account.</string>
+    <string name="login_failed">Couldn’t sign in.</string>
+    <string name="login_show_password">Show password</string>
+    <string name="login_hide_password">Hide password</string>
+    <string name="login_need_account">New here? Create an account</string>
+    <string name="login_have_account">Already have an account? Sign in</string>
+
+    <!-- Orders -->
+    <string name="orders_subtitle_client">Your repair requests</string>
+    <string name="orders_subtitle_technician">Assigned to you and waiting to be picked up</string>
+    <string name="orders_subtitle_manager">Every request in the workshop</string>
+    <string name="orders_search_placeholder">Number, model, description…</string>
+    <string name="orders_all">All</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
+    <string name="sort_updated">Recently updated</string>
+    <string name="sort_urgent">Urgent first</string>
+    <string name="sort_number">By number</string>
+    <string name="orders_empty_title">No requests found</string>
+    <string name="orders_empty_filtered">Try loosening the filters — the search may be too narrow.</string>
+    <string name="orders_empty_client">Submit your first request — it takes a minute.</string>
+    <string name="orders_empty_staff">Nothing has come in yet.</string>
+    <string name="orders_load_failed">Couldn’t load requests.</string>
+    <string name="orders_unassigned">Not assigned</string>
+    <string name="orders_pick_title">Pick a request</string>
+    <string name="orders_pick_text">Its progress, estimate and conversation open here.</string>
+    <plurals name="orders_count">
+        <item quantity="one">%d request</item>
+        <item quantity="other">%d requests</item>
+    </plurals>
+
+    <!-- Create -->
+    <string name="create_title">New request</string>
+    <string name="create_subtitle">Describe the problem in your own words — the technician will ask for details in the conversation.</string>
+    <string name="create_device_section">Device</string>
+    <string name="create_device_other">What kind of device?</string>
+    <string name="create_device_other_placeholder">Coffee machine, drone, e-bike…</string>
+    <string name="create_brand">Brand</string>
+    <string name="create_model">Model</string>
+    <string name="create_serial">Serial number</string>
+    <string name="create_problem_section">What happened</string>
+    <string name="create_problem_placeholder">Won’t turn on after a drop, the left corner gets hot while charging…</string>
+    <string name="create_problem_hint">A sentence or two — the more detail, the faster the diagnosis.</string>
+    <string name="create_urgent">Urgent repair</string>
+    <string name="create_urgent_hint">The workshop picks urgent requests up first.</string>
+    <string name="create_photos_section">Photos</string>
+    <string name="create_photos_hint">Photos of the damage help the technician understand the problem sooner.</string>
+    <string name="create_submit">Submit request</string>
+    <string name="create_check_fields">Check the highlighted fields.</string>
+    <string name="create_created">Request %1$s submitted</string>
+    <string name="create_failed">Couldn’t submit the request.</string>
+    <string name="create_uploading">Uploading photos…</string>
+    <string name="create_upload_partial">Some photos didn’t upload: %1$s</string>
+    <string name="create_err_device_type">Pick the device type.</string>
+    <string name="create_err_device_other">Describe the device in a word or two.</string>
+    <string name="create_err_brand">Enter the brand.</string>
+    <string name="create_err_model">Enter the model.</string>
+    <string name="create_err_problem_empty">Describe what happened.</string>
+    <plurals name="create_err_problem_short">
+        <item quantity="one">Too short — at least %d character, please.</item>
+        <item quantity="other">Too short — at least %d characters, please.</item>
+    </plurals>
+
+    <!-- Request details -->
+    <string name="tab_overview">Overview</string>
+    <string name="tab_estimate">Estimate</string>
+    <string name="tab_comments">Messages</string>
+    <string name="tab_files">Files</string>
+    <string name="tab_history">History</string>
+    <string name="details_live">Live</string>
+    <string name="details_offline">Offline</string>
+    <string name="details_total">Total</string>
+    <string name="details_problem">What happened</string>
+    <string name="details_people">People</string>
+    <string name="details_dates">Dates</string>
+    <string name="details_client">Customer</string>
+    <string name="details_technician">Technician</string>
+    <string name="details_unassigned">Not assigned</string>
+    <string name="details_created">Created</string>
+    <string name="details_updated">Updated</string>
+    <string name="details_completed">Handed over</string>
+    <string name="details_serial">S/N %1$s</string>
+    <string name="details_assign">Assign technician</string>
+    <string name="details_unassign">Remove technician</string>
+    <string name="details_assigned">Technician assigned</string>
+    <string name="details_unassigned_done">Technician removed from the request</string>
+    <string name="details_assign_failed">Couldn’t assign the technician.</string>
+    <string name="details_comment">Comment</string>
+    <string name="details_comment_hint">Optional — the customer and staff can see it in the history.</string>
+    <string name="details_confirm_text">The request moves to “%1$s”.</string>
+    <string name="details_status_changed">Status changed: %1$s</string>
+    <string name="details_status_failed">Couldn’t change the status.</string>
+    <string name="details_load_failed">Couldn’t load the request.</string>
+    <string name="details_not_found_title">Request not found</string>
+    <string name="details_not_found_text">It may have been removed, or you don’t have access to it.</string>
+    <string name="details_approve">Approve estimate</string>
+    <string name="details_decline">Decline</string>
+    <string name="details_decline_title">Decline the repair?</string>
+    <string name="details_decline_text">The request will be closed. You can tell the technician why.</string>
+    <string name="details_reason">Reason</string>
+    <string name="details_approved">Estimate approved — the repair starts</string>
+    <string name="details_declined">Repair declined</string>
+    <string name="details_closed_cancelled">This request was cancelled</string>
+    <string name="details_closed_rejected">The customer declined the repair</string>
+    <string name="event_status">%1$s: now “%2$s”</string>
+    <string name="event_assigned">%1$s: technician assignment changed</string>
+    <string name="event_comment">%1$s: new message</string>
+
+    <string name="timeline_step">Step %1$d of %2$d</string>
+    <string name="timeline_next">Next: %1$s</string>
+    <string name="timeline_finished">Handed over to the customer</string>
+
+    <string name="history_empty">No history yet</string>
+    <string name="history_created">Request created</string>
+
+    <!-- Estimate -->
+    <string name="estimate_decision_title">Your estimate is ready</string>
+    <string name="estimate_decision_text">Review the items. Once you approve, the technician starts the repair right away.</string>
+    <string name="estimate_sent_to_client">The estimate has been sent to the customer and is waiting for approval.</string>
+    <string name="estimate_empty_title">The estimate is empty</string>
+    <string name="estimate_empty_editable">Add labour and parts — then the request can be sent for approval.</string>
+    <string name="estimate_empty_readonly">The technician hasn’t added anything yet.</string>
+    <string name="estimate_add_item">Add item</string>
+    <string name="estimate_edit_item">Edit item</string>
+    <string name="estimate_name">Name</string>
+    <string name="estimate_name_labor_hint">Screen replacement</string>
+    <string name="estimate_name_part_hint">Display module</string>
+    <string name="estimate_quantity">Quantity</string>
+    <string name="estimate_unit_price">Unit price, $</string>
+    <string name="estimate_labor">Labour</string>
+    <string name="estimate_parts">Parts</string>
+    <string name="estimate_total">Total</string>
+    <string name="estimate_qty_price">%1$s × %2$s</string>
+    <string name="estimate_removed">“%1$s” removed</string>
+    <string name="estimate_load_failed">Couldn’t load the estimate.</string>
+    <string name="estimate_save_failed">Couldn’t save the item.</string>
+    <string name="estimate_remove_failed">Couldn’t remove the item.</string>
+
+    <!-- Messages -->
+    <string name="comments_empty_title">No messages yet</string>
+    <string name="comments_empty_text">This is where the technician and the customer discuss the repair. Start the conversation.</string>
+    <string name="comments_placeholder">Write a message…</string>
+    <string name="comments_placeholder_internal">Internal note for staff…</string>
+    <string name="comments_internal_toggle">Internal note</string>
+    <string name="comments_internal_badge">Internal</string>
+    <string name="comments_internal_hint">Staff only — the customer won’t see this.</string>
+    <string name="comments_load_failed">Couldn’t load the conversation.</string>
+    <string name="comments_send_failed">Couldn’t send the message.</string>
+
+    <!-- Files -->
+    <string name="files_empty_title">No files</string>
+    <string name="files_empty_text">Photos of the fault and documents help the technician understand the problem faster.</string>
+    <string name="files_camera">Camera</string>
+    <string name="files_gallery">Gallery</string>
+    <string name="files_document">PDF</string>
+    <string name="files_uploading">Uploading…</string>
+    <string name="files_limits">JPG, PNG, WebP, HEIC or PDF, up to 10 MB</string>
+    <string name="files_load_failed">Couldn’t load the files.</string>
+    <string name="files_upload_failed">Couldn’t upload %1$s</string>
+    <string name="files_open_failed">Couldn’t open the file.</string>
+    <string name="files_remove_failed">Couldn’t delete the file.</string>
+    <string name="files_removed">File deleted</string>
+    <string name="files_too_large">%1$s is larger than 10 MB</string>
+    <string name="files_meta">%1$s · %2$s</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_subtitle">What’s happening in the workshop right now</string>
+    <string name="period_week">7 days</string>
+    <string name="period_month">30 days</string>
+    <string name="period_quarter">90 days</string>
+    <string name="dashboard_open">Open now</string>
+    <plurals name="dashboard_total">
+        <item quantity="one">%d request in total</item>
+        <item quantity="other">%d requests in total</item>
+    </plurals>
+    <string name="dashboard_completed">Handed over</string>
+    <string name="dashboard_completed_hint">in this period</string>
+    <string name="dashboard_revenue">Revenue</string>
+    <string name="dashboard_avg_repair">Avg. repair</string>
+    <string name="dashboard_avg_repair_hint">intake to handover</string>
+    <plurals name="dashboard_overdue">
+        <item quantity="one">%d estimate has been waiting for the customer for over 3 days</item>
+        <item quantity="other">%d estimates have been waiting for the customer for over 3 days</item>
+    </plurals>
+    <string name="dashboard_overdue_hint">Worth a call — these requests are stuck.</string>
+    <string name="dashboard_show_orders">Show requests</string>
+    <string name="dashboard_chart_title">Requests per day</string>
+    <string name="dashboard_chart_totals">%1$d created · %2$d handed over</string>
+    <string name="series_created">Created</string>
+    <string name="series_completed">Handed over</string>
+    <string name="dashboard_load_title">Technician workload</string>
+    <string name="dashboard_load_subtitle">Open requests and revenue for the period</string>
+    <plurals name="dashboard_active_orders">
+        <item quantity="one">%d open</item>
+        <item quantity="other">%d open</item>
+    </plurals>
+    <plurals name="dashboard_handed_over">
+        <item quantity="one">%d handed over</item>
+        <item quantity="other">%d handed over</item>
+    </plurals>
+    <string name="dashboard_no_technicians">No technicians yet</string>
+    <string name="dashboard_by_status">Requests by status</string>
+    <string name="dashboard_load_failed">Couldn’t load the summary.</string>
+
+    <!-- People -->
+    <string name="users_subtitle">Roles, access and contacts</string>
+    <string name="users_add">Add staff</string>
+    <string name="users_search_placeholder">Name or email</string>
+    <string name="users_all">Everyone</string>
+    <string name="users_you">you</string>
+    <string name="users_inactive">disabled</string>
+    <string name="users_no_phone">No phone</string>
+    <string name="users_since">since %1$s</string>
+    <string name="users_access">Account active</string>
+    <string name="users_access_hint">Disabled accounts can’t sign in.</string>
+    <string name="users_enabled">Account enabled</string>
+    <string name="users_disabled">Account disabled</string>
+    <string name="users_role_changed">%1$s is now %2$s</string>
+    <string name="users_role_failed">Couldn’t change the role.</string>
+    <string name="users_status_failed">Couldn’t change the account status.</string>
+    <string name="users_new_title">New staff member</string>
+    <string name="users_new_text">They can change the password in their profile.</string>
+    <string name="users_created">Staff member added</string>
+    <string name="users_create_failed">Couldn’t create the account.</string>
+    <string name="users_empty_title">Nobody found</string>
+    <string name="users_empty_text">Change the filters or add a staff member.</string>
+    <string name="users_load_failed">Couldn’t load people.</string>
+
+    <!-- Profile -->
+    <string name="profile_contacts">Contact details</string>
+    <string name="profile_password">Password</string>
+    <string name="profile_password_hint">Changing the password signs you out everywhere else.</string>
+    <string name="profile_current_password">Current password</string>
+    <string name="profile_new_password">New password</string>
+    <string name="profile_change_password">Change password</string>
+    <string name="profile_saved">Profile saved</string>
+    <string name="profile_save_failed">Couldn’t save the profile.</string>
+    <string name="profile_password_changed">Password changed, other sessions signed out</string>
+    <string name="profile_password_failed">Couldn’t change the password.</string>
+    <string name="profile_sign_out">Sign out</string>
+    <string name="settings_title">Preferences</string>
+    <string name="settings_theme">Appearance</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_system">System</string>
+    <string name="settings_language_hint">Request content stays as it was written.</string>
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_web">Open the web app</string>
+    <string name="about_source">Source code</string>
+    <string name="about_server">The demo server sleeps when idle — the first request after a break can take up to a minute.</string>
+</resources>

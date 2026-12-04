@@ -1,0 +1,29 @@
+## Gradle / Kotlin
+.gradle/
+build/
+.kotlin/
+.externalNativeBuild/
+.cxx/
+captures/
+
+## Android Studio / IntelliJ / VS Code
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+## Environment & secrets
+local.properties
+*.env
+.env.*
+*.jks
+*.keystore
+*.b64
+google-services.json
+
+## Локальная папка: скрипты и заметки, которые не публикуются
+/local/
+
+## OS
+.DS_Store
+Thumbs.db
